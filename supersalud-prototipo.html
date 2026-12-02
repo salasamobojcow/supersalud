@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supersalud · Prototipo de inicio por tareas</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f9;--surface:#fff;--ink:#14263a;--muted:#4b6075;--line:#cfd9e3;--brand:#0b3b66;--brand-ink:#fff;--accent:#0e7c66;--accent-soft:#dff3ed;--warn:#fff4c9;--focus:#d98e00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1823;--surface:#16263a;--ink:#e8f0f8;--muted:#a9bccf;--line:#2c4260;--brand:#8cc4f5;--brand-ink:#0e1823;--accent:#5fd3b5;--accent-soft:#143a34;--warn:#3d3410;--focus:#ffc83d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1823;--surface:#16263a;--ink:#e8f0f8;--muted:#a9bccf;--line:#2c4260;--brand:#8cc4f5;--brand-ink:#0e1823;--accent:#5fd3b5;--accent-soft:#143a34;--warn:#3d3410;--focus:#ffc83d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1rem}
+.top{background:var(--brand);color:var(--brand-ink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding-top:.6rem;padding-bottom:.6rem}
+.brand b{font-size:1.1rem}.brand span{display:block;font-size:.8rem;opacity:.85}
+.tools{display:flex;gap:.4rem}
+.tools button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.35rem .6rem;font:inherit;font-size:.85rem;cursor:pointer;min-height:36px}
+.hero{background:var(--brand);color:var(--brand-ink);padding:1.5rem 0 3.2rem}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 .4rem;max-width:20ch}
+.hero p{margin:0 0 1.1rem;opacity:.9;max-width:55ch}
+.search{display:flex;gap:.5rem;background:var(--surface);padding:.45rem;border-radius:12px;max-width:640px}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;padding:.6rem .7rem;min-width:0}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:3px solid var(--focus)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.chips button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;min-height:34px}
+main{margin-top:-2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;text-decoration:none;display:flex;flex-direction:column;gap:.3rem;min-height:140px}
+.card:hover{border-color:var(--accent)}
+.card .ic{font-size:1.7rem;line-height:1}
+.card h3{margin:.2rem 0 0;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+.card .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:.92rem}
+.card.main{border:2px solid var(--accent);background:var(--accent-soft)}
+.card[hidden]{display:none}
+h2{font-size:1.35rem;margin:2.2rem 0 .8rem}
+#empty{background:var(--warn);border-radius:10px;padding:.8rem 1rem;margin-top:.8rem}
+.guide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.guide h2{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.6rem}
+.opt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:56px}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.prog{font-size:.85rem;color:var(--muted);margin:0 0 .6rem}
+.result{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:1rem 1.2rem}
+.result h3{margin:0 0 .4rem}
+.result ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--surface);text-decoration:none;font-weight:700;padding:.7rem 1.1rem;border-radius:8px;border:0;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+:root[data-theme="dark"] .btn{color:#06201a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201a}}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer;padding:.5rem 0;margin-left:.8rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.chan div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.chan strong{display:block;font-size:1.25rem}
+.chan small{color:var(--muted)}
+footer{margin:2.5rem 0 1.5rem;color:var(--muted);font-size:.85rem}
+[data-contrast="alto"]{--bg:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--brand:#000;--brand-ink:#ffe600;--accent:#ffe600;--accent-soft:#1a1a00}
+[data-contrast="alto"] .btn{color:#000}
+[data-contrast="alto"] .top,[data-contrast="alto"] .hero{border-bottom:2px solid #ffe600}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand"><b>Superintendencia Nacional de Salud</b><span>Prototipo de portada centrada en tareas</span></div>
+  <div class="tools" role="group" aria-label="Accesibilidad">
+    <button type="button" data-fs="-1" aria-label="Reducir fuente">A−</button>
+    <button type="button" data-fs="0" aria-label="Fuente normal">A</button>
+    <button type="button" data-fs="1" aria-label="Agrandar fuente">A+</button>
+    <button type="button" id="ct" aria-pressed="false">Contraste</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>¿Qué necesitas hacer hoy?</h1>
+  <p>Escribe lo que te pasa con palabras sencillas y te llevamos directo al servicio correcto.</p>
+  <form class="search" role="search" onsubmit="return false">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Buscar un servicio</label>
+    <input id="q" type="search" placeholder="Ej.: mi EPS no me entrega medicamentos" autocomplete="off">
+  </form>
+  <div class="chips" aria-label="Búsquedas frecuentes">
+    <button type="button">Medicamentos</button>
+    <button type="button">Queja contra mi EPS</button>
+    <button type="button">Tutela</button>
+    <button type="button">Mis derechos</button>
+    <button type="button">Estado de mi solicitud</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section aria-label="Servicios principales">
+    <div class="grid" id="cards">
+      <a class="card main" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd" target="_blank" rel="noopener" data-k="pqrd queja reclamo peticion denuncia eps ips medicamento cita cirugia negaron radicar">
+        <span class="ic" aria-hidden="true">📝</span><h3>Presentar una PQRD</h3><p>Petición, queja, reclamo o denuncia contra tu EPS, IPS u otra entidad vigilada.</p><span class="go">Radicar ahora</span></a>
+      <a class="card" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos" target="_blank" rel="noopener" data-k="canales atencion telefono linea chat videollamada punto presencial llamar contacto">
+        <span class="ic" aria-hidden="true">📞</span><h3>Canales de atención</h3><p>Línea gratuita, chat, videollamada y puntos de atención.</p><span class="go">Ver cómo contactarnos</span></a>
+      <a class="card" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/tramites" target="_blank" rel="noopener" data-k="tramites consulta estado solicitud seguimiento radicado notificaciones conciliacion jurisdiccional tutela">
+        <span class="ic" aria-hidden="true">🔎</span><h3>Consultar trámites</h3><p>Conoce los trámites, notificaciones y el estado de tu solicitud.</p><span class="go">Ver trámites</span></a>
+      <a class="card" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/derechos-y-deberes" target="_blank" rel="noopener" data-k="derechos deberes carta trato digno negacion servicios usuario">
+        <span class="ic" aria-hidden="true">⚖️</span><h3>Derechos y deberes</h3><p>Qué te corresponde como usuario y qué hacer si te niegan un servicio.</p><span class="go">Conocer mis derechos</span></a>
+      <a class="card" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/informacion-para-poblacion-vulnerable" target="_blank" rel="noopener" data-k="vulnerable discapacidad adulto mayor nino ninos gestante victima poblacion especial prioritaria">
+        <span class="ic" aria-hidden="true">🤝</span><h3>Atención a poblaciones vulnerables</h3><p>Información y atención prioritaria para quienes más la necesitan.</p><span class="go">Ver atención especial</span></a>
+      <a class="card" href="https://www.supersalud.gov.co/es-co/atencion-ciudadano/preguntas-frecuentes" target="_blank" rel="noopener" data-k="preguntas frecuentes duda ayuda faq">
+        <span class="ic" aria-hidden="true">💬</span><h3>Preguntas frecuentes</h3><p>Respuestas rápidas a las dudas más comunes.</p><span class="go">Resolver mi duda</span></a>
+    </div>
+    <div id="empty" hidden role="status">No encontramos ese servicio. Prueba con otra palabra o llámanos gratis al <b>01 8000 513 700</b>.</div>
+  </section>
+
+  <section class="guide" aria-labelledby="gh" style="margin-top:2rem">
+    <h2 id="gh">¿No sabes por dónde empezar? Te guiamos en 2 pasos</h2>
+    <div id="wiz"></div>
+  </section>
+
+  <h2>Hablar con una persona</h2>
+  <div class="chan">
+    <div><small>Línea gratuita nacional</small><strong>01 8000 513 700</strong><small>Lunes a viernes, 8:00 a.m. a 4:00 p.m.</small></div>
+    <div><small>Conmutador Bogotá</small><strong>+57 601 744 2000</strong><small>Lunes a viernes, 8:00 a.m. a 4:00 p.m.</small></div>
+    <div><small>Atención presencial</small><strong>Carrera 13 N.º 28-08</strong><small>Locales 21 y 22, Bogotá. Radicación de PQRD de 8:00 a.m. a 4:00 p.m.</small></div>
+  </div>
+
+  <footer>Prototipo de diseño. Los enlaces abren las páginas oficiales de supersalud.gov.co; la guía es orientativa y no reemplaza la asesoría de la entidad.</footer>
+</main>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var root=document.documentElement;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+
+/* Buscador por tareas */
+var cards=[].slice.call(document.querySelectorAll("#cards .card"));
+function filtrar(){
+  var t=norm($("#q").value).split(/\s+/).filter(function(w){return w.length>2});
+  var n=0;
+  cards.forEach(function(c){
+    var hay=!t.length||t.some(function(w){return norm(c.textContent+" "+c.dataset.k).indexOf(w)>-1});
+    c.hidden=!hay;if(hay)n++;
+  });
+  $("#empty").hidden=n>0;
+}
+$("#q").addEventListener("input",filtrar);
+document.querySelectorAll(".chips button").forEach(function(b){
+  b.addEventListener("click",function(){$("#q").value=b.textContent;filtrar();$("#cards").scrollIntoView({behavior:"smooth",block:"start"})});
+});
+
+/* Accesibilidad */
+var fs=100;
+document.querySelectorAll("[data-fs]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var d=+b.dataset.fs;fs=d===0?100:Math.min(130,Math.max(85,fs+d*10));
+    root.style.fontSize=fs+"%";
+  });
+});
+$("#ct").addEventListener("click",function(e){
+  var on=root.dataset.contrast!=="alto";
+  if(on)root.dataset.contrast="alto";else root.removeAttribute("data-contrast");
+  e.currentTarget.setAttribute("aria-pressed",on);
+});
+
+/* Guía en 2 pasos */
+var casos=[
+ {id:"med",t:"Mi EPS no me entrega medicamentos",r:"Radica una queja (PQRD) por falta de entrega de medicamentos.",l:"pqrd",need:["Documento de identidad","Fórmula médica","Nombre de tu EPS y farmacia","Fechas en que reclamaste y no te entregaron"]},
+ {id:"cita",t:"Me negaron una cita, examen o cirugía",r:"Radica una queja (PQRD) por negación o demora de un servicio de salud.",l:"pqrd",need:["Documento de identidad","Orden médica","Respuesta o constancia de la negación, si la tienes","Nombre de tu EPS o IPS"]},
+ {id:"afil",t:"Tengo problemas con mi afiliación o traslado",r:"Revisa tus derechos y radica una PQRD si tu EPS no responde.",l:"derechos",need:["Documento de identidad","Fecha y detalle de la solicitud a tu EPS","Cualquier respuesta recibida"]},
+ {id:"vuln",t:"Soy (o cuido a) una persona en condición especial",r:"Consulta la atención prioritaria para poblaciones vulnerables.",l:"vuln",need:["Documento de identidad","Soporte de tu condición, si aplica"]},
+ {id:"seg",t:"Ya radiqué algo y quiero saber cómo va",r:"Consulta trámites y notificaciones, o llama con tu número de radicado.",l:"tramites",need:["Número de radicado","Documento de identidad"]}
+];
+var urls={pqrd:"https://www.supersalud.gov.co/es-co/atencion-ciudadano/pqrd",derechos:"https://www.supersalud.gov.co/es-co/atencion-ciudadano/derechos-y-deberes",vuln:"https://www.supersalud.gov.co/es-co/atencion-ciudadano/informacion-para-poblacion-vulnerable",tramites:"https://www.supersalud.gov.co/es-co/atencion-ciudadano/tramites",canales:"https://www.supersalud.gov.co/es-co/atencion-ciudadano/contactenos"};
+var canales={web:{t:"En línea, desde tu casa",d:"Usa el formulario oficial. Es la vía más rápida y queda constancia."},tel:{t:"Por teléfono",d:"Llama gratis al 01 8000 513 700, de lunes a viernes de 8:00 a.m. a 4:00 p.m."},pres:{t:"En persona",d:"Carrera 13 N.º 28-08, locales 21 y 22, Bogotá. Radicación de PQRD de 8:00 a.m. a 4:00 p.m."}};
+var st={caso:null,canal:null};
+function opts(list,key){
+  return '<div class="opts">'+list.map(function(o){return '<button type="button" class="opt" data-'+key+'="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>';
+}
+function pinta(){
+  var w=$("#wiz"),h="";
+  if(!st.caso){
+    h='<p class="prog">Paso 1 de 2 · ¿Qué te está pasando?</p>'+opts(casos.map(function(c){return[c.id,c.t]}),"caso");
+  }else if(!st.canal){
+    h='<p class="prog">Paso 2 de 2 · ¿Cómo prefieres hacerlo?</p>'+opts([["web","En línea"],["tel","Por teléfono"],["pres","En persona"]],"canal")+'<button type="button" class="link" id="atras">Volver al paso 1</button>';
+  }else{
+    var c=casos.filter(function(x){return x.id===st.caso})[0],k=canales[st.canal];
+    var href=st.canal==="web"?urls[c.l]:urls.canales;
+    h='<div class="result" role="status"><h3>'+c.r+'</h3><p><b>'+k.t+':</b> '+k.d+'</p><p style="margin-bottom:0"><b>Ten a la mano:</b></p><ul>'+c.need.map(function(n){return"<li>"+n+"</li>"}).join("")+'</ul>'+
+      '<a class="btn" target="_blank" rel="noopener" href="'+href+'">'+(st.canal==="web"?"Ir al formulario oficial":"Ver datos de contacto")+'</a><button type="button" class="link" id="otra">Empezar de nuevo</button></div>';
+  }
+  w.innerHTML=h;
+  w.querySelectorAll("[data-caso]").forEach(function(b){b.onclick=function(){st.caso=b.dataset.caso;pinta()}});
+  w.querySelectorAll("[data-canal]").forEach(function(b){b.onclick=function(){st.canal=b.dataset.canal;pinta()}});
+  var a=$("#atras");if(a)a.onclick=function(){st.caso=null;pinta()};
+  var o=$("#otra");if(o)o.onclick=function(){st={caso:null,canal:null};pinta()};
+}
+pinta();
+</script>
+</body>
+</html>
